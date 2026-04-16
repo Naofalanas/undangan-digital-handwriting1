@@ -66,6 +66,17 @@ input.peer:checked ~ .peer-checked\:bg-secondary {
     opacity: 1 !important;
 }
 
+.lock-scroll {
+    overflow: hidden !important;
+    height: 100vh !important;
+    touch-action: none;
+    -ms-touch-action: none;
+}
+
+html {
+    scroll-behavior: smooth !important;
+}
+
 #musicControlContainer.show {
     transform: translateX(0) !important;
     opacity: 1 !important;

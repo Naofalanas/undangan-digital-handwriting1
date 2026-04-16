@@ -14,6 +14,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     const urlParams = new URLSearchParams(window.location.search);
     CLIENT_ID = urlParams.get('id') || 'demo-client';
 
+    // 1.1 Get Guest Name from URL
+    const guestName = urlParams.get('to');
+    if (guestName) {
+        const guestEl = document.getElementById('displayGuestName');
+        if (guestEl) guestEl.textContent = guestName;
+    }
+
     // 2. Initialize Supabase
     try {
         if (typeof window.supabase !== 'undefined') {
@@ -379,21 +386,34 @@ function initNavScrollLogic() {
     // Also trigger when "Open Invitation" is clicked (since it scrolls)
     const openBtn = document.querySelector('a[href="#profiles"]');
     if (openBtn) {
-        openBtn.addEventListener('click', () => {
+        openBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            // 1. Unlock Scroll
+            document.body.classList.remove('lock-scroll');
+            
+            // 2. Smooth Scroll to Content
+            const targetSection = document.getElementById('profiles');
+            if (targetSection) {
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            // 3. Trigger UI Reveals & Music
+            // We use a small delay to let the scroll start first
             setTimeout(() => {
                 topHeader.classList.add('show');
                 bottomNav.classList.add('show');
                 
-                // Show music button and start music
                 const musicContainer = document.getElementById('musicControlContainer');
                 const audio = document.getElementById('bgMusic');
                 if (musicContainer) musicContainer.classList.add('show');
+                
                 if (audio) {
-                    audio.play().catch(e => console.log("Autoplay blocked:", e));
+                    audio.play().catch(e => console.log("Music play blocked:", e));
                     const musicIcon = document.getElementById('musicIcon');
                     if (musicIcon) musicIcon.innerText = 'volume_up';
                 }
-            }, 100);
+            }, 400);
         });
     }
 
