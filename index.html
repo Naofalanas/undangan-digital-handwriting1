@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en" style="">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>These Kids Are Getting Married</title>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E1B4B',
+                        'on-primary': '#FFFFFF',
+                        secondary: '#A52A2A',
+                        'on-secondary': '#FFFFFF',
+                        surface: '#FDFCF0',
+                        'on-surface': '#1B1C15',
+                        background: '#FDFCF0',
+                        'on-background': '#1B1C15',
+                        'surface-container-lowest': '#FFFFFF',
+                        'surface-container-low': '#F7F6E7',
+                        'surface-container-high': '#F0EED8',
+                        'surface-container-highest': '#E7E5CB',
+                        'on-surface-variant': '#48483A',
+                        outline: '#797967',
+                        'outline-variant': '#C8C8B5',
+                        'secondary-fixed': '#FFDAD5',
+                        'on-secondary-fixed': '#410002',
+                    },
+                    fontFamily: {
+                        headline: ['Pangolin', 'cursive'],
+                        body: ['Short Stack', 'cursive'],
+                        stack: ['Short Stack', 'cursive'],
+                    },
+                },
+            },
+        };
+    </script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Pangolin&amp;family=Short_Stack&amp;family=Plus+Jakarta+Sans:wght@400;700&amp;family=Be+Vietnam+Pro:wght@400;500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body
+    class="bg-surface text-on-background font-body selection:bg-secondary-fixed selection:text-on-secondary-fixed relative min-h-screen overflow-x-hidden">
+
+    <!-- Top Navigation Anchor -->
+    <header id="topHeader"
+        class="fixed top-0 w-full z-50 bg-surface/70 backdrop-blur-md shadow-[0_20px_40px_rgba(27,28,21,0.06)] -translate-y-full opacity-0 transition-all duration-700">
+        <div class="flex justify-between items-center w-full px-6 py-4 max-w-xl mx-auto">
+            <button
+                class="material-symbols-outlined text-primary opacity-70 hover:rotate-1 transition-transform duration-400"
+                data-icon="menu" style="">menu</button>
+            <h1 class="font-headline text-secondary text-2xl tracking-wide uppercase" style="">OUR WEDDING
+            </h1>
+            <button
+                class="material-symbols-outlined text-red-600 opacity-90 hover:scale-125 transition-transform duration-400"
+                data-icon="favorite" style="">favorite</button>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <section
+        class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-20 pb-28 md:pb-20">
+        <div class="absolute inset-0 scribble-bg"></div>
+        <div class="z-10 text-center px-6">
+            <div class="relative mx-auto w-64 h-64 p-3 bg-surface-container-lowest shadow-2xl rotate-[2deg] mb-8">
+                <div class="sketchy-border overflow-hidden w-full h-full bg-stone-200">
+                    <img alt="Hero couple photo" class="w-full h-full object-cover opacity-90" id="displayHeroPhoto"
+                        src="assets/img/gallery-1.png" />
+                </div>
+                <div
+                    class="absolute -bottom-4 -left-4 w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center">
+                    <span class="material-symbols-outlined text-secondary text-2xl">favorite</span>
+                </div>
+            </div>
+            <h2 class="font-headline text-primary text-4xl md:text-6xl mt-6 mb-2">These Kids Are Getting Married</h2>
+            <p class="font-headline text-xl md:text-2xl text-secondary mb-10" id="displayCoupleNamesHero">Andi & Budi
+            </p>
+            <div class="mt-8">
+                <a class="inline-block bg-secondary text-on-secondary px-10 py-5 wobbly-btn font-headline text-2xl hover:scale-105 active:scale-95 transition-all shadow-lg"
+                    href="#profiles" style="">
+                    Open Invitation
+                </a>
+            </div>
+            <div class="mt-8 flex justify-center gap-4 text-secondary/30 relative">
+                <span
+                    class="material-symbols-outlined absolute -top-20 -left-12 text-secondary opacity-40 rotate-12 scale-110">temp_preferences_custom</span>
+                <span class="material-symbols-outlined" data-icon="star" style="">star</span>
+                <span class="material-symbols-outlined" data-icon="star" style="">star</span>
+                <span class="material-symbols-outlined" data-icon="star" style="">star</span>
+                <span
+                    class="material-symbols-outlined absolute -top-40 -right-12 text-secondary opacity-40 -rotate-12 scale-125">favorite</span>
+            </div>
+        </div>
+        <!-- Decorative Floating Elements -->
+        <div class="absolute top-1/3 left-10 opacity-30 rotate-12">
+            <span class="material-symbols-outlined text-secondary text-4xl">favorite</span>
+        </div>
+        <div class="absolute bottom-1/4 right-10 opacity-30 -rotate-12">
+            <span class="material-symbols-outlined text-secondary text-4xl">auto_awesome</span>
+        </div>
+        <svg class="text-secondary" fill="none" height="60" viewbox="0 0 60 60" width="60"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 30 C 10 10, 50 10, 50 30 C 50 50, 10 50, 10 30" stroke="currentColor" stroke-dasharray="4 4"
+                stroke-width="2"></path>
+        </svg>
+        </div>
+    </section>
+    <!-- Couple Profiles Section -->
+    <section class="py-24 px-6 max-w-xl mx-auto space-y-20" id="profiles">
+        <div class="text-center space-y-12">
+            <!-- Groom -->
+            <div class="space-y-6">
+                <div class="relative mx-auto w-52 h-52 p-3 bg-surface-container-lowest shadow-xl rotate-[-3deg]">
+                    <div class="sketchy-border overflow-hidden w-full h-full">
+                        <img alt="Groom profile" class="w-full h-full object-cover" id="displayGroomPhoto"
+                            src="assets/img/groom.png" style="" />
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-headline text-3xl text-primary" id="displayGroomName">Andi Pratama</h3>
+                    <p class="text-lg opacity-80 mt-2" id="displayGroomDetails">Putra kedua dari Bapak X & Ibu Y</p>
+                    <div class="mt-4 flex justify-center">
+                        <a href="#" id="displayGroomIg" target="_blank"
+                            class="flex items-center gap-2 text-secondary hover:text-primary transition-colors bg-secondary/10 px-4 py-1.5 rounded-full text-sm font-medium">
+                            <span class="material-symbols-outlined text-lg">public</span>
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Connector -->
+            <div class="flex justify-center py-2">
+                <span class="font-headline text-5xl text-secondary rotate-[10deg]" style="">&amp;</span>
+            </div>
+            <!-- Bride -->
+            <div class="space-y-6">
+                <div class="relative mx-auto w-52 h-52 p-3 bg-surface-container-lowest shadow-xl rotate-[3deg]">
+                    <div class="sketchy-border overflow-hidden w-full h-full">
+                        <img alt="Bride profile" class="w-full h-full object-cover" id="displayBridePhoto"
+                            src="assets/img/bride.png" style="" />
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-headline text-3xl text-primary" id="displayBrideName">Budi Rahayu</h3>
+                    <p class="text-lg opacity-80 mt-2" id="displayBrideDetails">Putri sulung dari Bapak A & Ibu B</p>
+                    <div class="mt-4 flex justify-center">
+                        <a href="#" id="displayBrideIg" target="_blank"
+                            class="flex items-center gap-2 text-secondary hover:text-primary transition-colors bg-secondary/10 px-4 py-1.5 rounded-full text-sm font-medium">
+                            <span class="material-symbols-outlined text-lg">public</span>
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Quote Section -->
+        <section class="py-24 px-6 max-w-xl mx-auto text-center space-y-8">
+            <div class="relative inline-block">
+                <span
+                    class="material-symbols-outlined text-secondary/20 text-7xl absolute -top-8 -left-12 -rotate-12">format_quote</span>
+                <p class="font-headline text-2xl text-primary leading-relaxed relative z-10" id="displayQuoteText">
+                    "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu
+                    sendiri, supaya kamu merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan
+                    sayang."
+                </p>
+                <span
+                    class="material-symbols-outlined text-secondary/20 text-7xl absolute -bottom-8 -right-12 rotate-12">format_quote</span>
+            </div>
+            <p class="font-body text-secondary mt-12 mb-8" id="displayQuoteSource">— QS. Ar-Rum: 21</p>
+            <div class="flex justify-center">
+                <svg class="text-secondary/30" width="100" height="20" fill="none">
+                    <path d="M0,10 Q25,0 50,10 T100,10" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4" />
+                </svg>
+            </div>
+        </section>
+
+        <!-- Our Story Section -->
+        <section class="py-24 px-6 max-w-xl mx-auto space-y-16" id="story">
+            <div class="text-center space-y-4">
+                <h3 class="font-headline text-4xl text-secondary" style="">Our Story</h3>
+                <p class="text-lg opacity-80" style="">From playground crushes to permanent partners.</p>
+            </div>
+            <div class="grid grid-cols-1 gap-12" id="displayStoryContainer">
+                <!-- dynamic milestones -->
+            </div>
+            <div class="flex justify-center py-8">
+                <svg class="text-secondary fill-none" height="20" viewbox="0 0 100 20" width="100">
+                    <path d="M0,10 Q25,0 50,10 T100,10" stroke="currentColor" stroke-linecap="round" stroke-width="3">
+                    </path>
+                </svg>
+            </div>
+        </section>
+        <!-- The Event Section -->
+        <section class="bg-surface-container-low py-24 px-6 rounded-t-[4rem] shadow-[0_-10px_30px_rgba(27,28,21,0.04)]"
+            id="event">
+            <div class="max-w-xl mx-auto space-y-12">
+                <div class="text-center space-y-4">
+                    <h3 class="font-headline text-4xl text-primary" style="">The Big Day</h3>
+                    <p class="font-body text-xl" id="displayEventDateTime" style="">June 24th, 2024 at 4:00 PM</p>
+                </div>
+                <div class="flex justify-around items-center text-center">
+                    <div class="space-y-1">
+                        <p class="font-headline text-4xl text-secondary" id="timerDays" style="">000</p>
+                        <p class="text-xs uppercase tracking-widest" style="">Days</p>
+                    </div>
+                    <div class="text-2xl text-secondary/30" style="">:</div>
+                    <div class="space-y-1">
+                        <p class="font-headline text-4xl text-secondary" id="timerHours" style="">00</p>
+                        <p class="text-xs uppercase tracking-widest" style="">Hours</p>
+                    </div>
+                    <div class="text-2xl text-secondary/30" style="">:</div>
+                    <div class="space-y-1">
+                        <p class="font-headline text-4xl text-secondary" id="timerMins" style="">00</p>
+                        <p class="text-xs uppercase tracking-widest" style="">Mins</p>
+                    </div>
+                    <div class="text-2xl text-secondary/30" style="">:</div>
+                    <div class="space-y-1">
+                        <p class="font-headline text-4xl text-secondary" id="timerSecs" style="">00</p>
+                        <p class="text-xs uppercase tracking-widest" style="">Secs</p>
+                    </div>
+                </div>
+                <!-- Location Cards -->
+                <div class="grid grid-cols-1 gap-8 pt-6">
+                    <!-- Akad -->
+                    <div id="containerAkad"
+                        class="bg-surface-container-lowest p-8 rounded-xl shadow-lg border-2 border-dashed border-primary/5 space-y-6">
+                        <div class="space-y-2">
+                            <div
+                                class="inline-block px-4 py-1 bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest rounded-full">
+                                Akad Nikah</div>
+                            <h4 class="font-headline text-2xl text-primary" id="displayAkadVenue">Masjid Istiqlal</h4>
+                            <p class="text-sm opacity-60" id="displayAkadDateTime">Senin, 24 Juni 2024 • 08:00 WIB</p>
+                        </div>
+                        <p class="text-sm opacity-80 leading-relaxed" id="displayAkadAddress">Jl. Taman Wijaya Kusuma,
+                            Jakarta Pusat</p>
+                        <a id="btnMapAkad" target="_blank"
+                            class="w-full bg-primary text-on-primary py-4 px-8 wobbly-btn flex items-center justify-center gap-3 hover:scale-105 transition-transform shadow-md">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">map</span>
+                            Buka Google Maps
+                        </a>
+                    </div>
+
+                    <!-- Resepsi -->
+                    <div id="containerResepsi"
+                        class="bg-surface-container-lowest p-8 rounded-xl shadow-lg border-2 border-dashed border-primary/5 space-y-6">
+                        <div class="space-y-2">
+                            <div
+                                class="inline-block px-4 py-1 bg-secondary/10 text-secondary text-xs font-bold uppercase tracking-widest rounded-full">
+                                Resepsi</div>
+                            <h4 class="font-headline text-2xl text-primary" id="displayResepsiVenue">Grand Ballroom
+                                Hotel</h4>
+                            <p class="text-sm opacity-60" id="displayResepsiDateTime">Senin, 24 Juni 2024 • 11:00 WIB
+                            </p>
+                        </div>
+                        <p class="text-sm opacity-80 leading-relaxed" id="displayResepsiAddress">Jl. Sudirman No. 88,
+                            Jakarta Selatan</p>
+                        <a id="btnMapResepsi" target="_blank"
+                            class="w-full bg-secondary text-on-secondary py-4 px-8 wobbly-btn flex items-center justify-center gap-3 hover:scale-105 transition-transform shadow-md">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">map</span>
+                            Buka Google Maps
+                        </a>
+                    </div>
+                </div>
+
+                <div class="flex justify-center pt-8">
+                    <button
+                        class="bg-surface-container-highest text-primary py-4 px-8 wobbly-btn flex items-center justify-center gap-3 border-2 border-primary/10 hover:bg-surface-container-high transition-colors">
+                        <span class="material-symbols-outlined">calendar_add_on</span>
+                        Ingatkan di Kalender
+                    </button>
+                </div>
+            </div>
+        </section>
+        <!-- Gallery Section -->
+        <section class="py-24 px-6 max-w-2xl mx-auto" id="gallery">
+            <h3 class="font-headline text-4xl text-center text-secondary mb-12" style="">Scrapbook Moments</h3>
+            <div class="grid grid-cols-2 gap-4" id="displayGalleryContainer">
+                <div class="space-y-4">
+                    <div class="p-2 bg-surface-container-lowest shadow-lg rotate-1">
+                        <div class="sketchy-border overflow-hidden">
+                            <img alt="Gallery 1" class="w-full aspect-[4/5] object-cover"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2T4shxeQDTGYE6l71_Fy0chONPNLc-gg_bXeZSqV6I4xx-OIFG5ZPo9T9xlwwCOgZBfZsDgaFLN6nvwexZlQwjdYIEjjfTHQ14VSoRXejQ4DD9-GGRumYS0W2IXfPIRRYr4nZnicsgz1TTR2Iez0sjedKCEFI9bR2PrusLd4z2L3l7dtAK60iLz-wrx3XqQ1uxMQIKXpT0OYVzgNfmc-YYDCBxQrhrOQwiICTo1vEgwNG7DGZ_UQeP4GHdimu82YRizB2l6KH_dQ" />
+                        </div>
+                    </div>
+                    <div class="p-2 bg-surface-container-lowest shadow-lg rotate-[-2deg]">
+                        <div class="sketchy-border overflow-hidden">
+                            <img alt="Gallery 2" class="w-full aspect-square object-cover"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuByG-RSeRhrfrZuWunlQL7lDRybuyKuuJtphj-alS8l7ddooflULj7k-5sLHIYEwwGz_fvAxW4CsRVcZ7mXqQ2Dphv28p4pG6MH9JFSJp504nu0Zyo-_suVNEbygeiBIV9YXS5FFEJp8M0bgY72VFa0qGtE0M6c61wKPacydeI-DpdIZl7RfvhuXbC1h_qDSxwbu7zveJj5SnIHlSQhaX1Ai1zQwXon6LBffLKy6z2G6e69XT3QC4azt8Y1GZdx0yHAPuBLtVuFBUA" />
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-4 pt-12">
+                    <div class="p-2 bg-surface-container-lowest shadow-lg rotate-2">
+                        <div class="sketchy-border overflow-hidden">
+                            <img alt="Gallery 3" class="w-full aspect-square object-cover"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeZc1uZQ5lHou1RU5d1EiuAG8xjcHpotSxPAA9ZLbb4X0U2iDxOX08GbEcgLcR8hn160qtxKPTYqw5Nq-JzD4wGAvZCeIPQYDEljovnU6IbfBiD8OVCJwZwz7Jpz_E2fu1QaRkK6tQLuCtFYvB6Pe45k8jFr8YmVTWNeKhOW6VxMPZQvyu12vNB3qsHyAfAlthZphO4SjK0fymthqSbdNXf-Q_WJx9nwPH2daXAjMRYGG6hWqjB0on9-HXQ15CPbFhaiLsDvB396Y" />
+                        </div>
+                    </div>
+                    <div class="p-2 bg-surface-container-lowest shadow-lg rotate-[-1deg]">
+                        <div class="sketchy-border overflow-hidden">
+                            <img alt="Gallery 4" class="w-full aspect-[3/4] object-cover"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuADuuE3LnwV_lxxOZUf9zAIz0zRcEtfB4MFMI9thZ3Uo8JG148SWAtSA9a1r-x40L_pbSSuBELwwbYa5MdlQgDriJ3KmGWEbFFpfBhvA1CT-dwb8JS8CXOHtDqS50uyAamVxo_7e_4pBAY9i5ORIXyfG2_CBwK_RJR1Sd9d5jThsJhmlFZgmPk_HiIJwcvyapKwzPGzYVWA5AOjMLFspYxUxFvKD-f_0Q3tWHKd7Y2ovjb0e9U87xgJBE-uPjOjGNQuh9oa8_5U0tY" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- RSVP Section -->
+        <section class="py-24 px-6 max-w-xl mx-auto" id="rsvp">
+            <div
+                class="bg-surface-container-lowest p-8 rounded-xl shadow-[20px_20px_60px_rgba(27,28,21,0.06)] border-2 border-dashed border-outline-variant/30">
+                <h3 class="font-headline text-3xl text-primary text-center mb-8" style="">Can You Make It?</h3>
+                <form class="space-y-8" id="formRsvp">
+                    <div class="relative">
+                        <label class="text-xs uppercase tracking-widest text-on-surface-variant font-bold mb-1 block"
+                            style="">Your Name</label>
+                        <input
+                            class="w-full bg-transparent border-b-2 border-dotted border-outline focus:border-secondary focus:ring-0 px-0 py-2 placeholder:opacity-30"
+                            id="rsvpInputName" placeholder="Type here..." type="text" required />
+                    </div>
+                    <div class="space-y-3">
+                        <label class="text-xs uppercase tracking-widest text-on-surface-variant font-bold mb-1 block"
+                            style="">Are you coming?</label>
+                        <div class="flex gap-4">
+                            <label class="flex-1 cursor-pointer" style="">
+                                <input class="sr-only peer" name="attendance" type="radio" value="hadir" required />
+                                <div class="text-center py-3 bg-surface-container-low border-2 border-dotted border-outline rounded-xl peer-checked:bg-secondary peer-checked:text-on-secondary peer-checked:border-secondary transition-all"
+                                    style="">Yes, I'm in!</div>
+                            </label>
+                            <label class="flex-1 cursor-pointer" style="">
+                                <input class="sr-only peer" name="attendance" type="radio" value="tidak" />
+                                <div class="text-center py-3 bg-surface-container-low border-2 border-dotted border-outline rounded-xl peer-checked:bg-secondary peer-checked:text-on-secondary peer-checked:border-secondary transition-all"
+                                    style="">Sadly, no.</div>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <label class="text-xs uppercase tracking-widest text-on-surface-variant font-bold mb-1 block"
+                            style="">A message for us</label>
+                        <textarea
+                            class="w-full bg-transparent border-b-2 border-dotted border-outline focus:border-secondary focus:ring-0 px-0 py-2 placeholder:opacity-30"
+                            id="rsvpInputMessage" placeholder="Leave a little note..." rows="3"></textarea>
+                    </div>
+                    <button
+                        class="w-full bg-secondary text-on-secondary py-5 wobbly-btn font-headline text-2xl shadow-lg hover:rotate-1 transition-transform"
+                        id="rsvpBtnSubmit" style="" type="submit">
+                        Send RSVP
+                    </button>
+                </form>
+            </div>
+        </section>
+        <!-- Digital Gift Section -->
+        <section class="py-24 px-6 max-w-xl mx-auto text-center">
+            <div class="space-y-6">
+                <span class="material-symbols-outlined text-4xl text-secondary" data-icon="card_giftcard"
+                    style="">card_giftcard</span>
+                <h3 class="font-headline text-3xl text-primary" style="">Digital Gift</h3>
+                <p class="opacity-70 max-w-xs mx-auto" style="">Your presence is our present, but if you wish to give,
+                    we're
+                    saving for our honeymoon!</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Bank 1 -->
+                    <div
+                        class="bg-surface-container-high p-6 rounded-xl space-y-4 border-2 border-dashed border-primary/5">
+                        <div class="flex justify-center">
+                            <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-primary text-sm">payments</span>
+                            </div>
+                        </div>
+                        <div class="font-headline text-2xl text-primary tracking-tight" id="displayBankNumber1">
+                            1234-5678-9012</div>
+                        <p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest"
+                            id="displayBankDetail1">Bank BCA • Andi Pratama</p>
+                        <button
+                            class="text-secondary font-bold text-sm underline decoration-dotted underline-offset-4 hover:text-primary transition-colors"
+                            onclick="copyToClipboard(document.getElementById('displayBankNumber1').innerText)">
+                            Salin Rekening
+                        </button>
+                    </div>
+
+                    <!-- Bank 2 -->
+                    <div id="containerBank2"
+                        class="bg-surface-container-high p-6 rounded-xl space-y-4 border-2 border-dashed border-secondary/5">
+                        <div class="flex justify-center">
+                            <div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-secondary text-sm">payments</span>
+                            </div>
+                        </div>
+                        <div class="font-headline text-2xl text-secondary tracking-tight" id="displayBankNumber2">
+                            0987-6543-21</div>
+                        <p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest"
+                            id="displayBankDetail2">Bank Mandiri • Budi Rahayu</p>
+                        <button
+                            class="text-primary font-bold text-sm underline decoration-dotted underline-offset-4 hover:text-secondary transition-colors"
+                            onclick="copyToClipboard(document.getElementById('displayBankNumber2').innerText)">
+                            Salin Rekening
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Guestbook Section -->
+        <section class="py-24 px-6 max-w-xl mx-auto pb-40">
+            <h3 class="font-headline text-3xl text-primary mb-8 text-center" style="">Guestbook</h3>
+            <div class="bg-surface-container-lowest shadow-2xl p-8 rounded-sm">
+                <div class="ruled-paper min-h-[300px] text-primary opacity-90" id="displayWishesContainer">
+                    <!-- dynamic -->
+                </div>
+            </div>
+        </section>
+        <!-- ========================
+             FOOTER
+             ======================== -->
+        <footer id="footer" class="section footer-section relative overflow-hidden">
+            <div class="max-w-4xl mx-auto relative z-10 px-6">
+                <div class="scribble-divider mx-auto w-32 h-1 bg-secondary/20 mb-12"></div>
+
+                <p class="footer-text mb-8">
+                    Merupakan suatu kehormatan dan kebahagiaan bagi kami
+                    apabila Bapak/Ibu/Saudara/i berkenan hadir
+                    untuk memberikan doa restu.
+                </p>
+
+                <div class="relative inline-block mb-12">
+                    <div
+                        class="washi-tape-top absolute -top-4 -left-8 -rotate-12 w-20 h-8 bg-secondary/10 border-2 border-dashed border-secondary/20 opacity-60">
+                    </div>
+                    <h3 class="footer-names text-5xl mb-2" id="displayCoupleNamesFooter">Andi & Budi</h3>
+                    <p class="footer-hashtag text-xl opacity-60" id="displayHashtagFooter">#AndiBudi2026</p>
+                    <div
+                        class="washi-tape-bottom absolute -bottom-4 -right-8 rotate-6 w-24 h-10 bg-primary/5 border-2 border-dashed border-primary/10 opacity-60">
+                    </div>
+                </div>
+
+                <div class="scribble-divider mx-auto w-48 h-1 bg-secondary/10 mt-12 mb-8"></div>
+
+                <p class="footer-credit text-sm opacity-50 mb-4">
+                    Made with ❤️ by <a href="https://instagram.com/zonix.digital" target="_blank"
+                        rel="noopener noreferrer"
+                        class="agency-link font-bold underline decoration-dotted">ZonixDigital</a>
+                </p>
+            </div>
+
+            <a href="https://wa.me/6285777136377?text=Halo%20ZonixDigital,%20saya%20tertarik%20dengan%20undangan%20digitalnya"
+                target="_blank" rel="noopener noreferrer"
+                class="vintage-sticker inline-block px-8 py-4 bg-secondary text-on-secondary font-headline text-xl shadow-xl hover:scale-105 transition-transform">
+                💌 Pelayanan Undangan
+            </a>
+            </div>
+        </footer>
+        <!-- Bottom Navigation Shell -->
+        <nav id="bottomNav"
+            class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-[#FDFCF0]/80 backdrop-blur-xl shadow-[0_-10px_30px_rgba(27,28,21,0.04)] z-50 rounded-t-[3rem] border-t border-dashed border-[#1E1B4B]/15 translate-y-full opacity-0 transition-all duration-700">
+            <a class="flex flex-col items-center justify-center text-[#1E1B4B] dark:text-stone-400 opacity-60 hover:bg-[#A52A2A]/5 hover:opacity-100 transition-all active:scale-90 duration-400"
+                href="#" style="">
+                <span class="material-symbols-outlined" data-icon="mail" style="">mail</span>
+                <span class="font-stack text-[11px]" style="">Invite</span>
+            </a>
+            <a class="flex flex-col items-center justify-center text-[#1E1B4B] dark:text-stone-400 opacity-60 hover:bg-[#A52A2A]/5 hover:opacity-100 transition-all active:scale-90 duration-400"
+                href="#event" style="">
+                <span class="material-symbols-outlined" data-icon="calendar_today" style="">calendar_today</span>
+                <span class="font-stack text-[11px]" style="">Event</span>
+            </a>
+            <a class="flex flex-col items-center justify-center text-[#1E1B4B] dark:text-stone-400 opacity-60 hover:bg-[#A52A2A]/5 hover:opacity-100 transition-all active:scale-90 duration-400"
+                href="#gallery" style="">
+                <span class="material-symbols-outlined" data-icon="photo_library" style="">photo_library</span>
+                <span class="font-stack text-[11px]" style="">Gallery</span>
+            </a>
+            <a class="flex flex-col items-center justify-center text-[#A52A2A] dark:text-red-300 bg-[#A52A2A]/10 rounded-full px-4 py-1 scale-110 active:scale-90 duration-400"
+                href="#rsvp" style="">
+                <span class="material-symbols-outlined" data-icon="edit_note" style="">edit_note</span>
+                <span class="font-stack text-[11px]" style="">RSVP</span>
+            </a>
+        </nav>
+        <!-- Floating Music -->
+        <div id="musicControlContainer"
+            class="fixed bottom-24 right-6 z-40 opacity-0 translate-x-32 transition-all duration-700 pointer-events-none">
+            <button id="btnMusic"
+                class="w-14 h-14 bg-secondary text-on-secondary rounded-full shadow-2xl flex items-center justify-center animate-pulse hover:animate-none transition-all active:scale-95">
+                <span class="material-symbols-outlined text-3xl" id="musicIcon">volume_up</span>
+            </button>
+        </div>
+
+        <audio id="bgMusic" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- Custom Thematic Modal (RSVP Success/Error) -->
+        <div id="rsvpModal"
+            class="fixed inset-0 z-[200] flex items-center justify-center px-6 opacity-0 pointer-events-none transition-all duration-500 bg-surface/80 backdrop-blur-sm">
+            <div id="rsvpModalCard"
+                class="relative max-w-sm w-full bg-surface-container-lowest p-8 shadow-2xl skew-y-1 transform scale-90 transition-all duration-500">
+                <!-- Decorative Washi Tape -->
+                <div class="absolute -top-4 left-1/2 -translate-x-1/2 w-24 h-8 bg-secondary/20 rotate-[-2deg] opacity-70 shadow-sm"
+                    style="mask-image: radial-gradient(circle at 10px 10px, transparent 10px, black 11px); -webkit-mask-image: radial-gradient(circle at 10px 10px, transparent 10px, black 11px);">
+                </div>
+
+                <div class="text-center space-y-4 pt-4">
+                    <div class="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span id="modalIcon" class="material-symbols-outlined text-secondary text-4xl">favorite</span>
+                    </div>
+                    <h3 id="modalTitle" class="font-headline text-3xl text-primary mt-2">Terima Kasih!</h3>
+                    <p id="modalMessage" class="font-body text-on-surface-variant leading-relaxed">
+                        Pesan dan konfirmasi kehadiran Anda telah tersimpan. Sampai jumpa di hari bahagia kami!
+                    </p>
+                    <div class="pt-6">
+                        <button id="closeRsvpModal"
+                            class="w-full bg-secondary text-on-secondary py-4 font-headline text-2xl hover:scale-105 active:scale-95 transition-all wobbly-btn">
+                            Tutup
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+</body>
+
+</html>
